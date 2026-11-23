@@ -17,8 +17,7 @@ evalg(void)
 {
 	struct atom *p;
 
-	if (fcount == 0 && alloc_count > MAXBLOCKS * BLOCKSIZE / 10)
-		gc();
+	gc_poll();
 
 	p = pop();
 

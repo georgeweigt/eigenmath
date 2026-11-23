@@ -2985,7 +2985,7 @@ check(defint(L, t, 0, T) == m (xb - xa)^2 / (2 T))
 "/Users/georgeweigt/github/georgeweigt.github.io/examples/free-particle-action-demo.txt"
 status
 clear
-"Verify equation (3)"
+"Verify equation (1)"
 
 a = i (tb - ta) / (2 m hbar)
 b = i (xb - xa) / hbar
@@ -5422,7 +5422,7 @@ clear
 "Relativistic energy"
 
 E = sqrt((m c^2)^2 + (p c)^2)
-p = m v
+p = m v / sqrt(1 - v^2/c^2)
 E = taylor(E,v,8)
 E
 

@@ -1,3 +1,10 @@
+void
+gc_poll(void)
+{
+	if (fcount == 0 && alloc_count > MAXBLOCKS * BLOCKSIZE / 10)
+		gc();
+}
+
 // automatic variables not visible to the garbage collector are reclaimed
 
 void

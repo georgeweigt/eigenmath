@@ -834,6 +834,7 @@ void fmt_draw_ldelim(int x, int y, int h, int d);
 void fmt_draw_rdelim(int x, int y, int h, int d);
 void fmt_draw_table(int x, int y, struct atom *p);
 void fmt_putw(uint32_t w);
+void gc_poll(void);
 void gc(void);
 void untag(struct atom *p);
 int main(int argc, char *argv[]);
@@ -14166,6 +14167,18 @@ eval_taylor(struct atom *p1)
 		push_integer(i);
 		factorial();
 		divide();
+
+		// garbage collection
+
+		push(F);
+		push(X);
+		push(A);
+		push(C);
+		gc_poll();
+		pop();
+		pop();
+		pop();
+		pop();
 	}
 
 	add_terms(tos - h);
@@ -14810,8 +14823,7 @@ evalg(void)
 {
 	struct atom *p;
 
-	if (fcount == 0 && alloc_count > MAXBLOCKS * BLOCKSIZE / 10)
-		gc();
+	gc_poll();
 
 	p = pop();
 
@@ -17026,6 +17038,13 @@ fmt_putw(uint32_t w)
 		outbuf_putc(buf[2]);
 	outbuf_putc(buf[3]);
 }
+void
+gc_poll(void)
+{
+	if (fcount == 0 && alloc_count > MAXBLOCKS * BLOCKSIZE / 10)
+		gc();
+}
+
 // automatic variables not visible to the garbage collector are reclaimed
 
 void

@@ -432,6 +432,7 @@ void fmt_draw_ldelim(int x, int y, int h, int d);
 void fmt_draw_rdelim(int x, int y, int h, int d);
 void fmt_draw_table(int x, int y, struct atom *p);
 void fmt_putw(uint32_t w);
+void gc_poll(void);
 void gc(void);
 void untag(struct atom *p);
 int main(int argc, char *argv[]);

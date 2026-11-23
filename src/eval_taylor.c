@@ -60,6 +60,18 @@ eval_taylor(struct atom *p1)
 		push_integer(i);
 		factorial();
 		divide();
+
+		// garbage collection
+
+		push(F);
+		push(X);
+		push(A);
+		push(C);
+		gc_poll();
+		pop();
+		pop();
+		pop();
+		pop();
 	}
 
 	add_terms(tos - h);

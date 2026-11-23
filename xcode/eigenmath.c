@@ -13345,6 +13345,18 @@ eval_taylor(struct atom *p1)
 		push_integer(i);
 		factorial();
 		divide();
+
+		// garbage collection
+
+		push(F);
+		push(X);
+		push(A);
+		push(C);
+		gc_poll();
+		pop();
+		pop();
+		pop();
+		pop();
 	}
 
 	add_terms(tos - h);
@@ -13989,8 +14001,7 @@ evalg(void)
 {
 	struct atom *p;
 
-	if (fcount == 0 && alloc_count > MAXBLOCKS * BLOCKSIZE / 10)
-		gc();
+	gc_poll();
 
 	p = pop();
 
@@ -14833,6 +14844,13 @@ factor_int(int n)
 	push_integer(n);
 	push_integer(1);
 }
+void
+gc_poll(void)
+{
+	if (fcount == 0 && alloc_count > MAXBLOCKS * BLOCKSIZE / 10)
+		gc();
+}
+
 // automatic variables not visible to the garbage collector are reclaimed
 
 void

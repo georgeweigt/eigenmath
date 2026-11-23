@@ -402,6 +402,7 @@ void evalp(void);
 void factor_factor(void);
 void factor_bignum(uint32_t *N, struct atom *M);
 void factor_int(int n);
+void gc_poll(void);
 void gc(void);
 void untag(struct atom *p);
 void numden(void);
