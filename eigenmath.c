@@ -17038,14 +17038,18 @@ fmt_putw(uint32_t w)
 		outbuf_putc(buf[2]);
 	outbuf_putc(buf[3]);
 }
+// anything not visible to the garbage collector is reclaimed
+
+// automatic variables need to be saved on the stack before calling gc
+
+// see eval_taylor.c for an example
+
 void
 gc_poll(void)
 {
 	if (fcount == 0 && alloc_count > MAXBLOCKS * BLOCKSIZE / 10)
 		gc();
 }
-
-// automatic variables not visible to the garbage collector are reclaimed
 
 void
 gc(void)

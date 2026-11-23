@@ -14844,14 +14844,18 @@ factor_int(int n)
 	push_integer(n);
 	push_integer(1);
 }
+// anything not visible to the garbage collector is reclaimed
+
+// automatic variables need to be saved on the stack before calling gc
+
+// see eval_taylor.c for an example
+
 void
 gc_poll(void)
 {
 	if (fcount == 0 && alloc_count > MAXBLOCKS * BLOCKSIZE / 10)
 		gc();
 }
-
-// automatic variables not visible to the garbage collector are reclaimed
 
 void
 gc(void)
