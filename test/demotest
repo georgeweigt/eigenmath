@@ -1756,7 +1756,9 @@ TSS = sum((y - ybar)^2) -- total sum of squares
 "/Users/georgeweigt/github/georgeweigt.github.io/examples/bhabha-scattering-slac-demo.txt"
 status
 clear
-"Bloch sphere"
+"Bloch sphere 1"
+
+"Verify formulas"
 
 s = (cos(theta/2), sin(theta/2) exp(i phi))
 
@@ -1764,20 +1766,46 @@ Sx = 1/2 hbar ((0,1),(1,0))
 Sy = 1/2 hbar ((0,-i),(i,0))
 Sz = 1/2 hbar ((1,0),(0,-1))
 
-check(dot(conj(s),Sx,s) == 1/2 hbar sin(theta) cos(phi))
-check(dot(conj(s),Sy,s) == 1/2 hbar sin(theta) sin(phi))
-check(dot(conj(s),Sz,s) == 1/2 hbar cos(theta))
+x = dot(conj(s),Sx,s)
+y = dot(conj(s),Sy,s)
+z = dot(conj(s),Sz,s)
 
-chi = (cos(theta/2) exp(i phi1), sin(theta/2) exp(i phi2))
+check(x == 1/2 hbar sin(theta) cos(phi))
+check(y == 1/2 hbar sin(theta) sin(phi))
+check(z == 1/2 hbar cos(theta))
 
-s = exp(-i phi1) chi
+r = sqrt(simplify(x^2 + y^2 + z^2))
 
-check(dot(conj(chi),Sx,chi) == dot(conj(s),Sx,s))
-check(dot(conj(chi),Sy,chi) == dot(conj(s),Sy,s))
-check(dot(conj(chi),Sz,chi) == dot(conj(s),Sz,s))
+check(r == 1/2 hbar)
+check(simplify(z/r) == cos(theta))
+check(simplify(y/x) == tan(phi))
 
 "ok"
-"/Users/georgeweigt/github/georgeweigt.github.io/examples/bloch-sphere-demo.txt"
+"/Users/georgeweigt/github/georgeweigt.github.io/examples/bloch-sphere-1-demo.txt"
+status
+clear
+"Bloch sphere 2"
+
+"Verify phase invariance"
+
+Sx = 1/2 hbar ((0,1),(1,0))
+Sy = 1/2 hbar ((0,-i),(i,0))
+Sz = 1/2 hbar ((1,0),(0,-1))
+
+s = (cos(theta/2) exp(i phi1), sin(theta/2) exp(i phi2))
+
+x = dot(conj(s),Sx,s)
+y = dot(conj(s),Sy,s)
+z = dot(conj(s),Sz,s)
+
+s = (cos(theta/2), sin(theta/2) exp(i (phi2 - phi1)))
+
+check(x == dot(conj(s),Sx,s))
+check(y == dot(conj(s),Sy,s))
+check(z == dot(conj(s),Sz,s))
+
+"ok"
+"/Users/georgeweigt/github/georgeweigt.github.io/examples/bloch-sphere-2-demo.txt"
 status
 clear
 "Bohr model"
