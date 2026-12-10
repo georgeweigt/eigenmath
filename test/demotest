@@ -213,25 +213,7 @@ for(l,1,3,for(m, -l, l - 1,
 "/Users/georgeweigt/github/georgeweigt.github.io/examples/addition-of-angular-momentum-3-demo.txt"
 status
 clear
-"Alpha decay 1"
-
-"Verify equation (1)"
-check(integral(cos(u)^2,u) == 1/2 u + 1/4 sin(2 u))
-"ok"
-
-"Verify equation (2)"
-u1 = arcsin(sqrt(r1/r2))
-u2 = 1/2 pi
-check(defint(cos(u)^2,u,u1,u2) == 1/4 pi - 1/2 arcsin(sqrt(r1/r2)) - 1/4 sin(2 arcsin(sqrt(r1/r2))))
-"ok"
-
-"Verify equation (3)"
-gamma = 2 sqrt(2 m E) / hbar (1/4 pi r2 - sqrt(r1 r2))
-r2 = 2 Z alpha hbar c / E
-C1 = sqrt(2 m) pi alpha c
-C2 = 4 sqrt(m alpha c / hbar)
-check(gamma == C1 Z / sqrt(E) - C2 sqrt(Z r1))
-"ok"
+"Alpha decay"
 
 joule = kilogram meter^2 / second^2
 kilogram = "kilogram"
@@ -244,107 +226,8 @@ h = 6.62607015 10^(-34) joule second
 hbar = h / float(2 pi)
 
 -- mass of alpha particle
+
 m = 6.6446573450 * 10^(-27) kilogram
-
-C1 = sqrt(2 m) float(pi) alpha c
-C2 = 4 sqrt(m alpha c / hbar)
-
-C1
-C2
-
-M1 = 238.0507876 -- U238
-M2 = 234.0435998 -- Th234
-M3 = 4.002603254 -- helium (electron masses cancel)
-
--- energy of alpha particle in MeV
-E = (M1 - M2 - M3) 931.49410372 "MeV"
-E
-
--- energy of alpha particle in joules
-u = 1.66053906892 10^(-27) kilogram
-E = (M1 - M2 - M3) u c^2
-
-A = 238.0
-Z = 90.0
-
-r1 = A^(1/3) 1.2 10^(-15) meter
-r2 = 2 Z alpha hbar c / E
-
-r1
-r2
-
-gamma = C1 Z / sqrt(E) - C2 sqrt(Z r1)
-gamma
-
-T = exp(-2 gamma)
-T
-"/Users/georgeweigt/github/georgeweigt.github.io/examples/alpha-decay-1-demo.txt"
-status
-clear
-"Alpha decay 2"
-
-joule = kilogram meter^2 / second^2
-kilogram = "kilogram"
-meter = "meter"
-second = "second"
-
-alpha = 7.2973525643 10^(-3)
-c = 299792458.0 meter / second
-h = 6.62607015 10^(-34) joule second
-hbar = h / float(2 pi)
-
--- mass of alpha particle
-m = 6.6446573450 * 10^(-27) kilogram
-
-C1 = sqrt(2 m) float(pi) alpha c
-C2 = 4 sqrt(m alpha c / hbar)
-
-M1 = 238.0507876 -- U238
-M2 = 234.0435998 -- Th234
-M3 = 4.002603254 -- helium (electron masses cancel)
-
--- energy of alpha particle in MeV
-E = (M1 - M2 - M3) 931.49410372 "MeV"
-E
-
--- energy of alpha particle in joules
-u = 1.66053906892 10^(-27) kilogram
-E = (M1 - M2 - M3) u c^2
-
--- fermi radius
-r0 = 1.2 10^(-15) meter
-
-A = 238.0
-Z = 90.0
-
-r1 = r0 A^(1/3)
-r1
-gamma = C1 Z / sqrt(E) - C2 sqrt(Z r1)
-tau = 2 log(2.0) / 843 r1 / sqrt(E/m) exp(2 gamma)
-tau
-
-tau = tau / (365.25 24 60 60) "yr" / second
-tau
-"/Users/georgeweigt/github/georgeweigt.github.io/examples/alpha-decay-2-demo.txt"
-status
-clear
-"Alpha decay 3"
-
-joule = kilogram meter^2 / second^2
-kilogram = "kilogram"
-meter = "meter"
-second = "second"
-
-alpha = 7.2973525643 10^(-3)
-c = 299792458.0 meter / second
-h = 6.62607015 10^(-34) joule second
-hbar = h / float(2 pi)
-
--- mass of alpha particle
-m = 6.6446573450 * 10^(-27) kilogram
-
-C1 = sqrt(2 m) float(pi) alpha c
-C2 = 4 sqrt(m alpha c / hbar)
 
 A = (228,230,232,234,236,238,226,228,230,232)
 A = float(A)
@@ -370,7 +253,7 @@ tau = (
 7.54 10^4 years,  -- Th230
 1.40 10^10 years) -- Th232
 
--- parent mass
+-- parent mass in u (unified atomic mass unit)
 
 M1 = (
 228.031369,  -- U228
@@ -384,7 +267,7 @@ M1 = (
 230.0331323, -- Th230
 232.0380536) -- Th232
 
--- daughter mass
+-- daughter mass in u
 
 M2 = (
 224.021466,  -- Th224
@@ -393,39 +276,40 @@ M2 = (
 230.0331323, -- Th230
 232.0380536, -- Th232
 234.0435998, -- Th234
-222.0153734, -- 222Ra
-224.0202104, -- 224Ra
-226.0254082, -- 226Ra
-228.0310686) -- 228Ra
+222.0153734, -- Ra222
+224.0202104, -- Ra224
+226.0254082, -- Ra226
+228.0310686) -- Ra228
 
--- helium mass (electron masses cancel)
+-- helium mass in u (electron masses cancel)
+
 M3 = 4.00260325413
 
--- energy of alpha particle in joules
+-- convert mass difference to kinetic energy of alpha particle
+
 u = 1.66053906892 10^(-27) kilogram
 E = (M1 - M2 - M3) u c^2
 
--- fermi radius
+-- r0 is Fermi radius
+
 r0 = 1.2 10^(-15) meter
-
 r1 = r0 A^(1/3)
-gamma = C1 Z / sqrt(E) - C2 sqrt(Z r1)
-t = 2 log(2.0) r1 / sqrt(E / m) / second
 
-y = -log(tau) + log(t) + 2 gamma
+-- T is minus log of tunneling probability
 
-ybar = sum(y) / dim(y)
-ybar
+T = sqrt(2 m) 2 float(pi) Z alpha c / sqrt(E) -
+    8 sqrt(m r1 Z alpha c / hbar)
 
-beta = exp(ybar)
-beta
+Y = log(tau)
 
-Yhat = log(t / beta) + 2 gamma
-Yhat
+-- B is log beta
+
+B = sum(Y - T) / dim(Y)
+B
 
 "Coefficient of determination (R squared)"
 
-Y = log(tau)
+Yhat = B + T
 
 Ybar = sum(Y) / dim(Y)
 
@@ -433,7 +317,7 @@ RSS = sum((Y - Yhat)^2) -- residual sum of squares
 TSS = sum((Y - Ybar)^2) -- total sum of squares
 
 1 - RSS / TSS
-"/Users/georgeweigt/github/georgeweigt.github.io/examples/alpha-decay-3-demo.txt"
+"/Users/georgeweigt/github/georgeweigt.github.io/examples/alpha-decay-demo.txt"
 status
 clear
 "Angular momentum 1"
