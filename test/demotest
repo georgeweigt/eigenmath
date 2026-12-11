@@ -36,7 +36,7 @@ JXJ(f) = (Jy(Jz(f)) - Jz(Jy(f)),
 
 # theta and phi are the spin direction
 
-chi = (chi1(theta,phi,t),chi2(theta,phi,t))
+chi = (cos(theta), sin(theta) exp(i phi))
 
 Psi = psi(x,y,z,t) chi
 
@@ -45,7 +45,7 @@ check(SXS(Psi) == i hbar S(Psi))
 check(JXJ(Psi) == i hbar J(Psi))
 
 "Verify equation (1)"
-LS(f) = contract(L(S(Psi)))
+LS(f) = contract(L(S(f)))
 check(J2(Psi) == L2(Psi) + S2(Psi) + 2 LS(Psi))
 "ok"
 
