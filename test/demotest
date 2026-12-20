@@ -799,7 +799,7 @@ TSS = sum((y - ybar)^2) -- total sum of squares
 "/Users/georgeweigt/github/georgeweigt.github.io/examples/annihilation-desy-demo.txt"
 status
 clear
-"Anticommutator example"
+-- Pauli spin matrices
 
 sigma1 = ((0,1),(1,0))
 sigma2 = ((0,-i),(i,0))
@@ -813,14 +813,12 @@ Sigma3 = kronecker(I,sigma3)
 
 Sigma = (Sigma1,Sigma2,Sigma3)
 
--- C is the anticommutator
+delta(j,k) = (j == k) ((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))
 
-C(j,k) = dot(Sigma[j],Sigma[k]) + dot(Sigma[k],Sigma[j])
-
-I = ((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))
+"Verify anticommutator relation"
 
 for(j,1,3,for(k,1,3,
- check(C(j,k) == 2 (j == k) I)
+ check(dot(Sigma[j],Sigma[k]) + dot(Sigma[k],Sigma[j]) == 2 delta(j,k))
 ))
 
 "ok"
