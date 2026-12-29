@@ -8777,7 +8777,7 @@ decomp()
 function
 decomp_sum(F, X)
 {
-	var h, i, j, k, n;
+	var h, i, j, n;
 	var p1, p2;
 
 	h = stack.length;
@@ -8813,11 +8813,9 @@ decomp_sum(F, X)
 			push(stack[h + j]);
 			add();
 			stack[h + i] = pop();
-			for (k = j; k < n - 2; k++)
-				stack[h + k] = stack[h + k + 2];
+			stack.splice(h + j, 2);
 			j -= 2; // use same j again
 			n -= 2;
-			stack.length -= 2; // pop
 		}
 
 	// push const parts, decomp var parts

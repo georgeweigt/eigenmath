@@ -7556,7 +7556,7 @@ decomp(void)
 void
 decomp_sum(struct atom *F, struct atom *X)
 {
-	int h, i, j, k, n;
+	int h, i, j, n;
 	struct atom *p1, *p2;
 
 	h = tos;
@@ -7592,11 +7592,9 @@ decomp_sum(struct atom *F, struct atom *X)
 			push(stack[h + j]);
 			add();
 			stack[h + i] = pop();
-			for (k = j; k < n - 2; k++)
-				stack[h + k] = stack[h + k + 2];
+			slice(h + j, 2);
 			j -= 2; // use same j again
 			n -= 2;
-			tos -= 2; // pop
 		}
 
 	// push const parts, decomp var parts
@@ -16492,10 +16490,8 @@ slice(int h, int n)
 {
 	int i, m;
 	m = tos - h - n;
-	if (m < 0)
-		stopf("stack slice error");
 	for (i = 0; i < m; i++)
-		stack[h + i] = stack[h + n + i];
+		stack[h + i] = stack[h + i + n];
 	tos -= n;
 }
 // symbol lookup, create symbol if not found

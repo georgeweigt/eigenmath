@@ -193,9 +193,7 @@ slice(int h, int n)
 {
 	int i, m;
 	m = tos - h - n;
-	if (m < 0)
-		stopf("stack slice error");
 	for (i = 0; i < m; i++)
-		stack[h + i] = stack[h + n + i];
+		stack[h + i] = stack[h + i + n];
 	tos -= n;
 }
