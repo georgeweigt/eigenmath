@@ -1,4 +1,4 @@
-[Eigenmath Home Page](https://georgeweigt.github.io)
+[Home Page](https://georgeweigt.github.io)
 
 [User Manual](https://georgeweigt.github.io/eigenmath.pdf)
 
