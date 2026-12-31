@@ -35,6 +35,8 @@ newton = kilogram meter / second^2
 tesla = kilogram / second^2 / ampere
 volt = joule / coulomb
 
+eV = e joule / coulomb
+
 -- base units (for printing)
 
 ampere = "ampere"
@@ -42,10 +44,6 @@ kelvin = "kelvin"
 kilogram = "kilogram"
 meter = "meter"
 second = "second"
-
--- eV per joule
-
-eV = 1/e coulomb / joule "eV"
 
 -- examples
 
@@ -55,7 +53,7 @@ E1 = -mu c^2 alpha^2 / 2
 E1
 
 "In electron volts"
-E1 eV
+E1 / eV
 
 "Elementary charge"
 e
