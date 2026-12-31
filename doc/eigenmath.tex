@@ -315,13 +315,13 @@ Derived units can be handled by converting to base units.
 
 {\color{blue}
 \begin{verbatim}
-h = 6.626 10^(-34) joule second
+h = 6.62607015 10^(-34) joule second
 joule = kilogram meter^2 / second^2
 kilogram = "kg"
 h
 \end{verbatim}}
 
-$\displaystyle h=\frac{6.626\times10^{-34}\,\text{kg}\,\text{m}^2}{\text{s}}$
+$\displaystyle h=\frac{6.62607\times10^{-34}\,\text{kg}\,\text{m}^2}{\text{s}}$
 
 \bigskip
 Here is a trick for displaying derived units.
@@ -332,7 +332,19 @@ In this example, convert joules to string ``J''.
 h "J" / joule
 \end{verbatim}}
 
-$6.626\times10^{-34}\,\text{J}\,\text{s}$
+$6.62607\times10^{-34}\,\text{J}\,\text{s}$
+
+\bigskip
+Convert $h$ to electron volts.
+
+{\color{blue}
+\begin{verbatim}
+e = 1.602176634 10^(-19) coulomb
+eV = e joule / coulomb
+h "eV" / eV
+\end{verbatim}}
+
+$4.13567\times10^{-15}\,\text{eV}\,\text{s}$
 
 \newpage
 
